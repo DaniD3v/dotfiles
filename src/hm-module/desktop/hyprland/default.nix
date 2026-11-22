@@ -184,9 +184,11 @@ in
 
     # HACK: Electron apps default to X11 until upstream switches to Wayland
     # HACK: Herdr ignores my env
+    # HACK: Java AWT doesn't know Hyprland is non-reparenting and draws grey windows
     xdg.configFile."uwsm/env".text = ''
       export NIXOS_OZONE_WL=1
       export EDITOR=${config.home.sessionVariables.EDITOR}
+      export _JAVA_AWT_WM_NONREPARENTING=1
     '';
 
     dotfiles.programs.librewolf.bookmarks."Toolbar".bookmarks."Ricing".bookmarks =
