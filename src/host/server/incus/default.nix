@@ -14,10 +14,6 @@
 
       storage_pools = [
         {
-          name = "images";
-          driver = "dir";
-        }
-        {
           name = "data";
           driver = "zfs";
           config.source = "data/incus";
@@ -29,12 +25,18 @@
           rootDisk = {
             type = "disk";
             path = "/";
-            pool = "images";
+            pool = "data";
+          };
+
+          snapshots = {
+            "snapshots.schedule" = "0 4 * * *";
+            "snapshots.expiry" = "7d";
           };
         in
         [
           {
             name = "default";
+            config = snapshots;
             devices = {
               root = rootDisk;
 
@@ -51,6 +53,7 @@
 
           {
             name = "router";
+            config = snapshots;
             devices = {
               root = rootDisk;
 
