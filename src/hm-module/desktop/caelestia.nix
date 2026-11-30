@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  options,
   lib,
   ...
 }:
@@ -24,6 +25,9 @@ in
     {
       programs.caelestia = {
         enable = true;
+        package = options.programs.caelestia.package.default.override {
+          inherit (pkgs) hyprland;
+        };
 
         settings = {
           bar = {

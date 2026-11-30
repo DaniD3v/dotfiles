@@ -18,7 +18,6 @@ in
       enable = true;
       withUWSM = true;
 
-      package = pkgs.hyprland-patched;
       portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
     };
   };

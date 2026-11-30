@@ -13,7 +13,7 @@ prev:
   dLib = import ../lib prev.lib;
 
   # not callPackage: .override must reach the upstream package
-  hyprland-patched = import ./hyprland prev;
+  hyprland = import ./hyprland prev;
   firefox-with-hidden-extensions = import ./hidden-extensions/firefox.nix prev;
   librewolf-with-hidden-extensions = import ./hidden-extensions/librewolf.nix prev;
 }
