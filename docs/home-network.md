@@ -84,6 +84,8 @@ Everything else goes through the DMZ to OpenWrt.
 
 The SSH forward from the ISP router takes precedence over the DMZ.
 
+OpenWrt forwards TCP 2222 to SSH on the Mac.
+
 ## Break-glass access
 
 Port 1 is untagged `management`,
