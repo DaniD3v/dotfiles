@@ -1,7 +1,6 @@
 {
   flakeInputs,
   specialArgs,
-  stateVersion,
   ...
 }:
 rec {
@@ -16,7 +15,6 @@ rec {
           flakeInputs.disko.nixosModules.default
 
           {
-            system = { inherit stateVersion; };
             networking.hostName = hostname;
           }
         ];

@@ -19,7 +19,7 @@ in
         {
           options =
             let
-              hmUsers = (import ../home.nix configAttrs).users;
+              hmUsers = (import ../home.nix (configAttrs // { inherit (config.system) stateVersion; })).users;
             in
             {
               name = mkOption {
@@ -87,6 +87,7 @@ in
               configAttrs
               // {
                 builder = homeBuildWrapper;
+                inherit (config.system) stateVersion;
               }
             )).users;
         in

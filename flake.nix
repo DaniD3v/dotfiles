@@ -70,13 +70,12 @@
       system:
       let
         currentVersion = "26.11";
-        stateVersion = "23.11";
 
         pkgs = import nixpkgs { inherit system overlays; };
 
         # generic attrs to pass to system & host-config
         configAttrs = {
-          inherit system flakeInputs stateVersion;
+          inherit system flakeInputs;
 
           specialArgs = {
             inherit flakeInputs currentVersion configAttrs;
@@ -88,7 +87,8 @@
         };
 
         systemConfig = import src/system.nix configAttrs;
-        homeConfig = import src/home.nix configAttrs;
+        # TODO: key standalone homes as user@host since they have no host to take stateVersion from
+        homeConfig = import src/home.nix (configAttrs // { stateVersion = "23.11"; });
 
         formatter = pkgs.nixfmt-tree;
       in
