@@ -73,7 +73,7 @@ in
                 NIXPKGS_ALLOW_UNFREE: ($allow_unfree | into int)
               } {
                 nix shell --impure (
-                  (if $unstable {"github:NixOS/nixpkgs#"} else "nixpkgs#")
+                  (if $unstable {"github:NixOS/nixpkgs/nixos-unstable#"} else "nixpkgs#")
                   + $pkg
                 )
               }
@@ -81,7 +81,7 @@ in
 
           def ns [pkg_regex: string, --unstable (-u)] {
             nix search (
-              if $unstable {"github:NixOS/nixpkgs#"} else "nixpkgs#"
+              if $unstable {"github:NixOS/nixpkgs/nixos-unstable#"} else "nixpkgs#"
             ) --json $pkg_regex | from json
               | transpose package data | par-each {|p|
                 $p | update package {$in | str replace -r "legacyPackages\\..*?\\." ""}
