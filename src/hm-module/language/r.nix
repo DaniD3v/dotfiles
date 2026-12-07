@@ -29,7 +29,7 @@ in
         (cfg.rRuntime.override {
           inherit packages;
         })
-        (pkgs.unstable.rstudioWrapper.override {
+        (pkgs.rstudioWrapper.override {
           R = cfg.rRuntime;
           inherit packages;
         })

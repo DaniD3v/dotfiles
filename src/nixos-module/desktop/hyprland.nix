@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 with lib;
@@ -17,8 +16,6 @@ in
     programs.hyprland = {
       enable = true;
       withUWSM = true;
-
-      portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
     };
   };
 }
