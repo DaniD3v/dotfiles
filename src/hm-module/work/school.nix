@@ -60,7 +60,10 @@ in
         };
       };
 
-      nixpkgs.config.allowUnfreePackages = [ "ciscoPacketTracer8" ];
+      nixpkgs.config.allowUnfreePackages = [
+        "ciscoPacketTracer8"
+        "CiscoPacketTracer822_amd64_signed.deb"
+      ];
 
       home.packages = with pkgs; [
         patchedCiscoPacketTracer8

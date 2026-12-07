@@ -2,11 +2,11 @@
   description = "DaniD3v's corn-flakes V2";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -69,7 +69,7 @@
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        currentVersion = "26.05";
+        currentVersion = "26.11";
         stateVersion = "23.11";
 
         pkgs = import nixpkgs { inherit system overlays; };

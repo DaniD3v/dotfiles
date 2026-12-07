@@ -14,13 +14,6 @@ in
   options.dotfiles.shells.nushell = {
     enable = mkEnableOption "Nushell";
 
-    fixHomeSessionVariables = mkOption {
-      type = types.bool;
-      default = true;
-
-      description = "Whether to fix the `home.sessionVariables` option for nushell";
-    };
-
     nixIntegration.enable = mkOption {
       type = types.bool;
       default = true;
@@ -45,12 +38,7 @@ in
     programs.nushell = {
       enable = true;
 
-      extraEnv = mkIf cfg.fixHomeSessionVariables ''
-        ${lib.getExe pkgs.bash-env-json} ${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh
-                    | from json
-                    | get env
-                    | load-env
-      '';
+      loadSessionVariables = true;
 
       extraConfig = mkMerge [
         ''

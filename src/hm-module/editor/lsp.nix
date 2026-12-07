@@ -84,7 +84,7 @@ in
     (mkIf cfg.java.enable {
       programs.helix.extraPackages = [
         (pkgs.jdt-language-server.override {
-          inherit (config.dotfiles.language.java) jdk;
+          jdk25 = config.dotfiles.language.java.jdk;
         })
       ];
 
