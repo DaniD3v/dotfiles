@@ -33,6 +33,8 @@
       };
     };
 
+    preservation.url = "github:DaniD3v/preservation/mount-unit-config";
+
     disko.inputs.nixpkgs.follows = "nixpkgs";
     fenix.inputs.nixpkgs.follows = "nixpkgs";
   };
