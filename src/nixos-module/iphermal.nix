@@ -30,6 +30,13 @@ with lib;
         example = "/old-roots";
         description = "Path in `persistentMount` where all of the roots are stored.";
       };
+
+      currentRootSymlink = mkOption {
+        type = types.nullOr types.str;
+        default = "current";
+
+        description = "Name of a symlink in `rootsDirectory` to the current root, or `null` for none.";
+      };
     };
 
     preserve = mkOption {
@@ -48,6 +55,14 @@ with lib;
 
       example = false;
       description = "Whether to keep `/nix`, `/var/lib/nixos` and `/etc/machine-id`, which most NixOS systems need.";
+    };
+
+    keepRootsFor = mkOption {
+      type = types.nullOr types.str;
+      default = "30d";
+
+      example = null;
+      description = "Age after which old roots get deleted, or `null` to keep them forever.";
     };
   };
 
@@ -123,6 +138,24 @@ with lib;
             what = "/run/iphermal-persistent-dir${cfg.path.rootsDirectory}/%b";
             overrideStrategy = "asDropin";
           }
+        ];
+
+      systemd.tmpfiles.settings.iphermal =
+        let
+          roots = "${cfg.path.persistentMount}${cfg.path.rootsDirectory}";
+        in
+        mkMerge [
+          (mkIf (cfg.keepRootsFor != null) {
+            ${roots}.e.age = cfg.keepRootsFor;
+            "${roots}/%b".x = { };
+          })
+
+          (mkIf (cfg.path.currentRootSymlink != null) {
+            "${roots}/${cfg.path.currentRootSymlink}" = {
+              "L+".argument = "%b";
+              x = { };
+            };
+          })
         ];
     };
 }
