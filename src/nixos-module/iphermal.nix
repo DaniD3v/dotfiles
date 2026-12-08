@@ -1,5 +1,7 @@
 {
   lib,
+  pkgs,
+  utils,
   config,
   options,
   flakeInputs,
@@ -75,6 +77,9 @@ with lib;
         "/" = {
           mountPoint = cfg.path.persistentMount;
           neededForBoot = true;
+
+          # no peer group -> mounts in preserved directories don't show up here a second time
+          options = [ "private" ];
         };
 
         # nixos asserts an fstab entry for /.
@@ -115,6 +120,23 @@ with lib;
           inInitrd = true;
         }
       ];
+
+      # systemd makes all mounts shared after switching root -> make the persistent mount private again
+      systemd.services.iphermal-make-persistent-dir-private = {
+        # the default dependencies wait for sysinit.target, which waits for the preserved mounts
+        unitConfig.DefaultDependencies = false;
+
+        after = [ "${utils.escapeSystemdPath cfg.path.persistentMount}.mount" ];
+        wantedBy = [ "preservation.target" ];
+
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${getExe' pkgs.util-linux.mount "mount"} --make-private ${cfg.path.persistentMount}";
+        };
+      };
+
+      iphermal.preserve.commonMountUnitConfig.After = [ "iphermal-make-persistent-dir-private.service" ];
 
       boot.initrd.systemd.mounts =
         let
