@@ -13,6 +13,7 @@ rec {
         ++ [
           hostConfig
           flakeInputs.disko.nixosModules.default
+          flakeInputs.iphermal.nixosModules.default
 
           {
             networking.hostName = hostname;

@@ -200,6 +200,24 @@
         "type": "github"
       }
     },
+    "iphermal": {
+      "inputs": {
+        "preservation": "preservation"
+      },
+      "locked": {
+        "lastModified": 1797499319,
+        "narHash": "sha256-1D0mj1dqLRspUhmpIT1t5Faf4zpCC7PiIAcovUk7Cwo=",
+        "owner": "DaniD3v",
+        "repo": "iphermal",
+        "rev": "0e6c20bbed2264b5adc218aea59eac80d63accc7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DaniD3v",
+        "repo": "iphermal",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -320,6 +338,22 @@
         "type": "github"
       }
     },
+    "preservation": {
+      "locked": {
+        "lastModified": 1796753872,
+        "narHash": "sha256-tIALQRc7vXNibZ4mr7POgERoaUHwVgI9MEsv9sx32CA=",
+        "owner": "DaniD3v",
+        "repo": "preservation",
+        "rev": "729371e3309dd29312393d31ddd8102103d4e413",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DaniD3v",
+        "ref": "mount-unit-config",
+        "repo": "preservation",
+        "type": "github"
+      }
+    },
     "quickshell": {
       "inputs": {
         "nixpkgs": [
@@ -350,6 +384,7 @@
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
         "hostcolor": "hostcolor",
+        "iphermal": "iphermal",
         "lanzaboote": "lanzaboote",
         "monique": "monique",
         "nixpkgs": "nixpkgs",
