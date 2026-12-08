@@ -8,6 +8,34 @@
     ./tailscale.nix
   ];
 
+  iphermal = {
+    enable = true;
+
+    preserve.directories = [
+      # TODO: drop once users.mutableUsers = false
+      {
+        directory = "/etc";
+        inInitrd = true;
+      }
+
+      # TODO: only keep the xdg dirs
+      "/home"
+
+      "/var/log"
+      "/var/lib/bluetooth"
+      "/var/lib/fprint"
+      "/var/lib/NetworkManager"
+      "/var/lib/tailscale"
+      "/var/lib/netbird-homelab"
+      "/var/lib/systemd/timers"
+      "/var/lib/systemd/backlight"
+      "/var/lib/systemd/rfkill"
+    ];
+  };
+
+  # it only checks for a mount point, then fails because the bind mount isn't tmpfs
+  systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+
   hardware.bluetooth.enable = true;
 
   environment.systemPackages = with pkgs; [
