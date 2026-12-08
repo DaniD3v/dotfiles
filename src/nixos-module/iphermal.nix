@@ -1,0 +1,109 @@
+{
+  lib,
+  config,
+  options,
+  flakeInputs,
+  ...
+}:
+with lib;
+{
+  imports = [ flakeInputs.preservation.nixosModules.default ];
+
+  # TODO: helper script that moves old data outside the preserve list into roots/pre-iphermal
+
+  options.iphermal = {
+    enable = mkEnableOption "a fresh root directory on every boot";
+
+    path = {
+      persistentMount = mkOption {
+        type = types.path;
+        default = "/persistent";
+
+        example = "/data/persistent";
+        description = "Where the real root filesystem is mounted.";
+      };
+
+      rootsDirectory = mkOption {
+        type = types.path;
+        default = "/roots";
+
+        example = "/old-roots";
+        description = "Path in `persistentMount` where all of the roots are stored.";
+      };
+    };
+
+    preserve = mkOption {
+      type = options.preservation.preserveAt.type.nestedTypes.elemType;
+      default = { };
+
+      example = {
+        directories = [ "/home" ];
+      };
+      description = "What to keep across reboots, as `preservation.preserveAt.<persistentMount>`.";
+    };
+  };
+
+  config =
+    let
+      cfg = config.iphermal;
+
+      fileSystems = {
+        # the actual root partition
+        "/" = {
+          mountPoint = cfg.path.persistentMount;
+          neededForBoot = true;
+        };
+
+        # nixos asserts an fstab entry for /.
+        __iphermal-root = {
+          mountPoint = "/";
+
+          # the directory to use is set in the /sysroot drop-in below. See the comment there
+          device = "replaced-by-iphermal-drop-in";
+          fsType = "none";
+
+          options = [ "bind" ];
+        };
+      };
+    in
+    mkIf cfg.enable {
+      inherit fileSystems;
+      virtualisation = optionalAttrs (options.virtualisation ? fileSystems) { inherit fileSystems; };
+
+      preservation = {
+        enable = true;
+        preserveAt.${cfg.path.persistentMount} = mkMerge options.iphermal.preserve.definitions;
+      };
+
+      iphermal.preserve.directories = [
+        {
+          directory = "/nix";
+          inInitrd = true;
+        }
+      ];
+
+      boot.initrd.systemd.mounts =
+        let
+          # the real root filesystem, which iphermal mounts at persistentMount instead
+          persistent = config.fileSystems."/";
+        in
+        [
+          {
+            where = "/run/iphermal-persistent-dir";
+            what = persistent.device;
+            type = persistent.fsType;
+            options = concatStringsSep "," persistent.options;
+
+            requiredBy = [ "sysroot.mount" ];
+            before = [ "sysroot.mount" ];
+          }
+
+          {
+            # fstab escapes `%b`, so the boot id goes into a drop-in
+            where = "/sysroot";
+            what = "/run/iphermal-persistent-dir${cfg.path.rootsDirectory}/%b";
+            overrideStrategy = "asDropin";
+          }
+        ];
+    };
+}
