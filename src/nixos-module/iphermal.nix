@@ -41,6 +41,14 @@ with lib;
       };
       description = "What to keep across reboots, as `preservation.preserveAt.<persistentMount>`.";
     };
+
+    preserveRequired = mkOption {
+      type = types.bool;
+      default = true;
+
+      example = false;
+      description = "Whether to keep `/nix`, `/var/lib/nixos` and `/etc/machine-id`, which most NixOS systems need.";
+    };
   };
 
   config =
@@ -75,9 +83,20 @@ with lib;
         preserveAt.${cfg.path.persistentMount} = mkMerge options.iphermal.preserve.definitions;
       };
 
-      iphermal.preserve.directories = [
+      iphermal.preserve.directories = mkIf cfg.preserveRequired [
         {
           directory = "/nix";
+          inInitrd = true;
+        }
+        {
+          directory = "/var/lib/nixos";
+          inInitrd = true;
+        }
+      ];
+
+      iphermal.preserve.files = mkIf cfg.preserveRequired [
+        {
+          file = "/etc/machine-id";
           inInitrd = true;
         }
       ];
