@@ -8,6 +8,13 @@
 with lib;
 let
   cfg = config.dotfiles.starship;
+
+  ignoredBranches = [
+    "main"
+    "master"
+  ];
+  divergedSymbol = "⇕";
+
   mkColorOption =
     default: description:
     mkOption {
@@ -77,7 +84,7 @@ in
           + "["
           + (
             " $directory"
-            + "( | $custom)( $git_branch)( $git_status)( $git_state)"
+            + "( | $vcs)"
             + "[](fg:bg)"
             # Right prompt
             + (
@@ -148,16 +155,6 @@ in
           symbol = "";
         };
 
-        custom.git_icon = {
-          format = "[$symbol](fg:git_branch bg:bg)";
-          symbol = "";
-
-          when = true;
-          require_repo = true;
-
-          description = "Displays a git icon when in a git repository";
-        };
-
         # host color as raw ANSI escapes, coloring the text that follows
         custom.accent_fg = {
           when = true;
@@ -174,19 +171,46 @@ in
           shell = [ "sh" ];
         };
 
+        vcs = {
+          order = [
+            "jj"
+            "git"
+          ];
+
+          jj_modules = "[jj](fg:git_branch bg:bg) $jj_bookmark$jj_change$jj_status";
+          git_modules = "[](fg:git_branch bg:bg) $git_branch$git_commit$git_state$git_metrics$git_status";
+        };
+
+        jj_change = {
+          prefix_style = "fg:git_branch bg:bg";
+          change_hash_length = 1;
+        };
+        jj_status = {
+          format = "[$all](fg:git_status bg:bg)";
+          modified = "!";
+        };
+
+        jj_bookmark = {
+          format = "[$bookmark(@$remote)](fg:git_branch bg:bg)[$diverged](fg:git_status bg:bg)[( \\(+$overflow_count others\\))](fg:git_branch bg:bg) ";
+
+          ignore_names = ignoredBranches;
+          diverged_symbol = divergedSymbol;
+        };
+
+        git_commit.style = "fg:git_branch bg:bg";
+        git_state.style = "fg:git_state bg:bg";
+
         git_branch = {
           format = "[$branch[(:$remote_branch)](fg:git_remote_branch)](fg:git_branch bg:bg)";
 
           only_attached = true;
-          ignore_branches = [
-            "main"
-            "master"
-          ];
+          ignore_branches = ignoredBranches;
         };
 
         git_status = {
           format = "[($all_status$ahead_behind)](fg:git_status bg:bg)";
           stashed = "~";
+          diverged = divergedSymbol;
         };
 
         package.format = "[󰏗 $version](fg:package bg:bg)";
