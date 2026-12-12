@@ -38,8 +38,6 @@ in
     programs.nushell = {
       enable = true;
 
-      loadSessionVariables = true;
-
       extraConfig = mkMerge [
         ''
           $env.config.show_banner = false

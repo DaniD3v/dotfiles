@@ -115,7 +115,6 @@ in
       package = null;
       portalPackage = null;
 
-      configType = "lua";
       systemd.enable = false; # for UWSM
 
       settings = {

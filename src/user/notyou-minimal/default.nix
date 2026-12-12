@@ -12,7 +12,6 @@
 
   xdg.userDirs = {
     enable = true;
-    setSessionVariables = false;
 
     documents = "${config.home.homeDirectory}/documents";
     download = "${config.home.homeDirectory}/downloads";
