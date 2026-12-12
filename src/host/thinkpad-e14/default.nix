@@ -98,6 +98,8 @@
     };
 
     boot = {
+      secureBoot.enable = true;
+
       animation.enable = true;
       skipGenerationChooser = true;
     };
