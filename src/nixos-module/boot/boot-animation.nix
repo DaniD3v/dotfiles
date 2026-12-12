@@ -24,7 +24,8 @@ in
 
   config = {
     boot.loader = {
-      systemd-boot.enable = true;
+      # TODO: move bootloader selection out of the animation module
+      systemd-boot.enable = mkDefault true;
       timeout = if cfg.skipGenerationChooser then 0 else 5;
     };
 
