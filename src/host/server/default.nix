@@ -46,5 +46,5 @@
   # boot past failed mounts so the router and sshd still come up
   systemd.enableEmergencyMode = false;
 
-  system.stateVersion = "23.11";
+  system.stateVersion = "26.11";
 }

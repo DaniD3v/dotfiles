@@ -88,7 +88,7 @@
 
         systemConfig = import src/system.nix configAttrs;
         # TODO: key standalone homes as user@host since they have no host to take stateVersion from
-        homeConfig = import src/home.nix (configAttrs // { stateVersion = "23.11"; });
+        homeConfig = import src/home.nix (configAttrs // { stateVersion = "26.11"; });
 
         formatter = pkgs.nixfmt-tree;
       in
