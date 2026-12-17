@@ -22,6 +22,13 @@ in
       description = "Whether to enable screenshots using hyprshot";
     };
 
+    polkitAgent.enable = mkOption {
+      type = types.bool;
+      default = true;
+
+      description = "Whether to enable hyprpolkitagent for polkit authentication prompts";
+    };
+
     input = mkOption {
       type = types.attrs;
       default = { };
@@ -178,6 +185,8 @@ in
         require("base")
       '';
     };
+
+    services.hyprpolkitagent.enable = cfg.polkitAgent.enable;
 
     xdg.configFile."hypr/base.lua".source = ./base.lua;
 
