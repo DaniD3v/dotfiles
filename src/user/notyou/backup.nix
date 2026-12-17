@@ -42,6 +42,9 @@ in
         options = {
           endpoint = "home.danidev.vip";
           root = "/data/notyou/backup";
+
+          # HACK: opendal opens more parallel SFTP connections than sshd accepts
+          connections = "3";
         };
 
         password = "";
